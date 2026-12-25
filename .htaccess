@@ -1,0 +1,16 @@
+# Fallback protection if Hostinger shared hosting DocumentRoot cannot be pointed directly to /public.
+# RECOMMENDED: Always set Domain Document Root to /public_html/public (or /domains/yourdomain.com/public).
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Block sensitive files and directories immediately
+    RewriteRule ^(\.env|composer\.(json|lock)|package(-lock)?\.json|phpunit\.xml|artisan|.*\.md)$ - [F,L]
+    RewriteRule ^(app|bootstrap|config|database|resources|routes|storage|tests|vendor)(/.*)?$ - [F,L]
+
+    # Forward everything else into public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+
+<FilesMatch "^\.(env|git|htaccess)">
+    Require all denied
+</FilesMatch>

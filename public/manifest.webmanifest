@@ -1,0 +1,9 @@
+{
+  "name": "WorkBridge — Jobs & Skilled Services",
+  "short_name": "WorkBridge",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#0f172a",
+  "description": "Unified job recruitment and verified skilled worker service booking platform."
+}
